@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tianli Shi · 史天立 — Electrochemical Propulsion, Power Devices & Engineering Tools</title>
+  <meta name="description" content="Tianli Shi (史天立) — UCL MSc Electrochemical Propulsion Systems, University of Liverpool CS & EE. Interactive battery safety diagnostics, GaN device characterization, motor design, and open browser-based lab analysis tools." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070c14'/%3E%3Cpath d='M16 44 L26 20 L36 38 L46 18' stroke='%232dd4bf' stroke-width='4.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='18' r='4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">
+          <strong>Tianli Shi · 史天立</strong>
+          <small data-i18n="brandSub">Electrochemical & Power Lab</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#projects" data-i18n="navProjects">交互项目</a>
+        <a href="#tools" data-i18n="navTools">免费工程工具</a>
+        <a href="#services" data-i18n="navServices">技术服务</a>
+        <a href="#profile" data-i18n="navProfile">背景与能力</a>
+        <a href="#contact" data-i18n="navContact">联系合作</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">
+          <span class="lang-pill active" data-lang-label="zh">中</span>
+          <span class="lang-pill" data-lang-label="en">EN</span>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span data-i18n="heroBadge">开放 2027 硬科技全职岗位 &amp; 科研数据/仿真自动化定制</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">
+            连接<span class="accent-teal">电化学与功率硬件机理</span>、<span class="accent-sky">交互工程工具</span>与产业洞察
+          </h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            我是史天立（Tianli Shi），伦敦大学学院（UCL）电化学推进系统硕士、利物浦大学计算机科学与电子工程本科，并具备新能源与半导体产业链投研经历。我把实验表征、多物理场建模与软件工程结合，将研究转化为可交互的网页实验室与浏览器端工程分析工具。
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary" data-i18n="heroCtaPrimary">探索交互式项目矩阵 ↓</a>
+            <a href="#tools" class="btn btn-secondary" data-i18n="heroCtaTools">使用免费实验分析工具</a>
+            <a href="#services" class="btn btn-ghost" data-i18n="heroCtaServices">科研/工程脚本定制 →</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <span class="metric-val">5</span>
+              <span class="metric-label" data-i18n="mRepos">开源工程可视化仓库</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">2</span>
+              <span class="metric-label" data-i18n="mTools">浏览器零安装分析工具</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">4<small>+</small></span>
+              <span class="metric-label" data-i18n="mDomains">电池 · GaN · 电机 · 投研</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">IELTS 7</span>
+              <span class="metric-label" data-i18n="mEnglish">中英双语工程交付</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right-side Live Telemetry Overview Panel -->
+        <aside class="hero-panel" aria-label="Engineering Workbench Snapshot">
+          <div class="panel-header">
+            <div class="panel-dots"><span></span><span></span><span></span></div>
+            <span class="panel-title">LIVE LAB WORKBENCH · 2026</span>
+            <span class="status-tag" data-i18n="panelStatus">100% 本地浏览器运行</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="telemetry-row">
+              <div>
+                <div class="t-label" data-i18n="tBatteryTitle">UCL 硕士研究 · 锂电池热失控预警</div>
+                <div class="t-sub">BAK B18650CX-20M · ARC / CT / XRD / DSC / TGA</div>
+              </div>
+              <span class="chip chip-teal">~7h Lead Time</span>
+            </div>
+
+            <div class="mini-chart-wrap">
+              <canvas id="heroMiniChart" width="440" height="146" aria-label="ARC voltage drop preview chart"></canvas>
+              <div class="mini-legend">
+                <span><i class="dot dot-teal"></i> <span data-i18n="legV">端电压 V(t)</span></span>
+                <span><i class="dot dot-amber"></i> Drop 1 (19.6 h)</span>
+                <span><i class="dot dot-rose"></i> Drop 2 &amp; Recovery</span>
+              </div>
+            </div>
+
+            <div class="telemetry-row border-top">
+              <div>
+                <div class="t-label" data-i18n="tGanTitle">利物浦本科研究 · 航天用 GaN 肖特基器件</div>
+                <div class="t-sub">B1500A I-V / C-V / VRH · 300–500 K · SiO₂ Passivation</div>
+              </div>
+              <span class="chip chip-sky">ΦB +66%</span>
+            </div>
+
+            <div class="quick-launch-grid">
+              <a class="quick-card" data-site-link="battery" href="https://jefferylegolas.github.io/lithium-battery-thesis/">
+                <span class="qc-kicker" data-i18n="qcBatTag">交互实验室 + CSV 工具</span>
+                <strong data-i18n="qcBatName">锂电池热失控 BMS 预警台</strong>
+                <span class="qc-arrow">↗</span>
+              </a>
+              <a class="quick-card" data-site-link="gan" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/">
+                <span class="qc-kicker" data-i18n="qcGanTag">300–500K 表征 + 提取器</span>
+                <strong data-i18n="qcGanName">GaN 肖特基电学分析台</strong>
+                <span class="qc-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects Portfolio Matrix -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="projKicker">INTERACTIVE ENGINEERING PORTFOLIO</span>
+            <h2 data-i18n="projTitle">五大硬核工程与可视化项目</h2>
+            <p class="section-desc" data-i18n="projDesc">
+              每个项目都源于真实实验数据、物理场有限元仿真或工程数据库，支持在线交互演示与源码审阅。
+            </p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Project filters">
+            <button class="filter-btn active" data-filter="all" type="button" data-i18n="fAll">全部 (5)</button>
+            <button class="filter-btn" data-filter="battery" type="button" data-i18n="fBattery">电池与热安全</button>
+            <button class="filter-btn" data-filter="power" type="button" data-i18n="fPower">功率半导体</button>
+            <button class="filter-btn" data-filter="motor" type="button" data-i18n="fMotor">电机与整车</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: Battery Thermal Runaway -->
+          <article class="project-card featured" data-category="battery">
+            <div class="card-top">
+              <span class="badge badge-teal" data-i18n="p1Badge">旗舰升级 · UCL 硕士论文</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 data-i18n="p1Title">圆柱锂电池热失控前异常电压机制与 BMS 预警实验室</h3>
+            <p class="card-summary" data-i18n="p1Desc">
+              针对 100% SOC BAK B18650CX-20M（LMFP/NMC 复合正极）开展 ARC 绝热加速量热、X-ray CT、XRD、DSC 与 TGA 联合表征；揭示热失控前两次离散电压跌落（Drop 1 @ 19.6 h, Drop 2 @ 23.6 h）及 3.2 V 异常回升，提出多信号分级预警框架。
+            </p>
+            <div class="card-metrics">
+              <div><small data-i18n="p1M1L">早期预警提前量</small><strong>~7.1 h / ~3.1 h</strong></div>
+              <div><small data-i18n="p1M2L">关键发现</small><strong>3.98→2.48→0.20→3.45 V</strong></div>
+              <div><small data-i18n="p1M3L">内嵌工具</small><strong data-i18n="p1M3V">BMS 模拟器 + CSV 检测器</strong></div>
+            </div>
+            <div class="tag-row">
+              <span>ARC</span><span>X-ray CT</span><span>XRD / DSC / TGA</span><span>BMS 预警</span><span>Python / MATLAB</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" data-site-link="battery" href="https://jefferylegolas.github.io/lithium-battery-thesis/" data-i18n="btnOpenLab">进入交互实验室 ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/lithium-battery-thesis" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <!-- Project 2: GaN Schottky -->
+          <article class="project-card featured" data-category="power">
+            <div class="card-top">
+              <span class="badge badge-sky" data-i18n="p2Badge">旗舰重构 · 利物浦本科论文</span>
+              <span class="card-year">2025</span>
+            </div>
+            <h3 data-i18n="p2Title">航天用准垂直 GaN 肖特基探测器 300–500 K 表征平台</h3>
+            <p class="card-summary" data-i18n="p2Desc">
+              基于 B1500A 实测数据系统评估 SiO₂ 钝化对准垂直 GaN SBD 正向 I-V、C-V 及反向漏电传输（变程跃迁 VRH）的影响，量化势垒提升与导通电阻权衡，并集成浏览器端 I-V / C-V 参数自动拟合提取器。
+            </p>
+            <div class="card-metrics">
+              <div><small data-i18n="p2M1L">势垒高度 (500 K)</small><strong>0.6605 vs 0.3979 eV</strong></div>
+              <div><small data-i18n="p2M2L">导通电阻权衡</small><strong>4.22 vs 2.02 mΩ·cm²</strong></div>
+              <div><small data-i18n="p2M3L">内嵌工具</small><strong data-i18n="p2M3V">I-V / C-V CSV 提取器</strong></div>
+            </div>
+            <div class="tag-row">
+              <span>GaN SBD</span><span>B1500A</span><span>I-V / C-V</span><span>VRH 输运</span><span>SiO₂ 钝化</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" data-site-link="gan" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/" data-i18n="btnOpenLab">进入交互实验室 ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/gan-schottky-radiation-detector" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <!-- Project 3: IPMSM Motor Design -->
+          <article class="project-card" data-category="motor">
+            <div class="card-top">
+              <span class="badge badge-amber" data-i18n="p3Badge">电机电磁设计与自动化脚本</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 data-i18n="p3Title">8 极 24 槽 V 型内置式永磁同步电机（IPMSM）参数化设计</h3>
+            <p class="card-summary" data-i18n="p3Desc">
+              用 MATLAB 脚本驱动 FEMM 自动生成几何并批量扫参，考虑 M-19 硅钢非线性饱和与齿槽效应，通过 Maxwell 应力张量扫描 0–360° 电流相位（37 工作点）定位 MTPA 最大转矩点（约 3.5 N·m）。
+            </p>
+            <div class="tag-row">
+              <span>IPMSM</span><span>MATLAB</span><span>FEMM 有限元</span><span>MTPA 寻优</span><span>电磁转矩</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="https://jefferylegolas.github.io/ipmsm-motor-design/" target="_blank" rel="noopener" data-i18n="btnViewLive">查看在线展示 ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/ipmsm-motor-design" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <!-- Project 4: EV 3D Teardown -->
+          <article class="project-card" data-category="motor battery">
+            <div class="card-top">
+              <span class="badge badge-indigo" data-i18n="p4Badge">3D 工程可视化</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 data-i18n="p4Title">EV Teardown · 电动车三电系统 3D 交互拆解</h3>
+            <p class="card-summary" data-i18n="p4Desc">
+              基于 Three.js 构建的纯前端电动车 3D 拆解可视化，涵盖 20 个程序化建模核心部件与 5 种主流电池化学体系对比，将枯燥的三电架构变成可旋转、可爆炸拆解的直观工程沙盘。
+            </p>
+            <div class="tag-row">
+              <span>Three.js</span><span>WebGL 3D</span><span>EV 三电架构</span><span>5 种电池体系</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="https://jefferylegolas.github.io/ev-teardown/" target="_blank" rel="noopener" data-i18n="btnViewLive">查看 3D 拆解 ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/ev-teardown" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <!-- Project 5: Battery Atlas -->
+          <article class="project-card" data-category="battery">
+            <div class="card-top">
+              <span class="badge badge-teal" data-i18n="p5Badge">开源电化学微工具</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3 data-i18n="p5Title">Battery Atlas · 电池材料体系图谱与性能对比工具</h3>
+            <p class="card-summary" data-i18n="p5Desc">
+              面向电池研发、选型与新能源行研人员的交互式材料数据库工具，支持 LFP、LMFP、NMC、NCA 等主流体系在能量密度、热稳定性、成本与倍率维度上的快速对比。
+            </p>
+            <div class="tag-row">
+              <span>Battery Materials</span><span>LMFP / NMC / LFP</span><span>选型对比</span><span>MIT Open Source</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="https://jefferylegolas.github.io/Battery-Atlas/" target="_blank" rel="noopener" data-i18n="btnViewLive">打开材料图谱 ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/Battery-Atlas" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Open Browser Engineering Tools (Side-Project Product Engine) -->
+    <section id="tools" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="toolsKicker">OPEN BROWSER LAB TOOLS · ZERO INSTALL</span>
+            <h2 data-i18n="toolsTitle">免费浏览器端工程分析小工具</h2>
+            <p class="section-desc" data-i18n="toolsDesc">
+              把实验室和研发日常最耗时的数据清洗、参数提取与选型对比做成零安装网页工具。所有计算均在你的本地浏览器完成，实验原始数据绝不上传任何服务器。
+            </p>
+          </div>
+          <span class="privacy-pill" data-i18n="privacyPill">🔒 100% 本地隐私计算 · 支持直接拖拽 CSV</span>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card">
+            <div class="tool-icon tool-icon-teal">⚡</div>
+            <div class="tool-meta">TOOL 01 · BATTERY SAFETY</div>
+            <h3 data-i18n="t1Name">ARC 异常电压与热失控前兆 CSV 检测器</h3>
+            <p data-i18n="t1Desc">
+              上传 `time, voltage, temp` 格式 CSV（或一键载入论文演示数据），自动计算基线噪声带、一阶导数 dV/dt 与自放热率 dT/dt，自动标记离散压降/回升事件并导出 JSON/CSV 诊断摘要。
+            </p>
+            <ul class="tool-features">
+              <li data-i18n="t1F1">支持自定义 ΔV、连续点数与温升速率阈值</li>
+              <li data-i18n="t1F2">实时对比传统温度报警与多信号预警提前量</li>
+              <li data-i18n="t1F3">一键导出分析结果与暗色高清图</li>
+            </ul>
+            <a class="btn btn-primary btn-sm" data-site-link="battery-tool" href="https://jefferylegolas.github.io/lithium-battery-thesis/#csv-tool" data-i18n="btnLaunchTool">立即免费使用 ↗</a>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-icon tool-icon-sky">◈</div>
+            <div class="tool-meta">TOOL 02 · POWER SEMICONDUCTOR</div>
+            <h3 data-i18n="t2Name">B1500A 肖特基器件 I-V / C-V 参数自动提取器</h3>
+            <p data-i18n="t2Desc">
+              粘贴或上传正向 I-V（V, I）或反向 C-V（V, C）测试数据，内置 GaN / SiC / Si 材料常数预设，自动线性拟合提取势垒高度 ΦB、理想因子 n、导通电阻 Ron、施主浓度 ND 与 R²。
+            </p>
+            <ul class="tool-features">
+              <li data-i18n="t2F1">支持自定义器件面积、温度 T 与拟合线性区间</li>
+              <li data-i18n="t2F2">同步生成半对数 J-V 与 Mott-Schottky (1/C²–V) 曲线</li>
+              <li data-i18n="t2F3">一键导出论文/报告级参数汇总表</li>
+            </ul>
+            <a class="btn btn-primary btn-sm" data-site-link="gan-tool" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/#extractor" data-i18n="btnLaunchTool">立即免费使用 ↗</a>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-icon tool-icon-amber">❖</div>
+            <div class="tool-meta">TOOL 03 · QUICK ESTIMATOR</div>
+            <h3 data-i18n="t3Name">快速工程换算台：电芯比能量 &amp; 宽禁带器件速算</h3>
+            <p data-i18n="t3Desc">
+              内置常用即时算子，无需打开 MATLAB 或 Excel——在下方直接试算圆柱/方形电芯质量能量密度与热失控释能估测。
+            </p>
+            <div class="inline-calc">
+              <div class="calc-row">
+                <label>
+                  <span data-i18n="calcCap">容量 (mAh)</span>
+                  <input id="calcCap" type="number" value="2050" min="100" step="50" />
+                </label>
+                <label>
+                  <span data-i18n="calcVolt">标称电压 (V)</span>
+                  <input id="calcVolt" type="number" value="3.6" min="1.5" max="5.0" step="0.1" />
+                </label>
+                <label>
+                  <span data-i18n="calcMass">电芯质量 (g)</span>
+                  <input id="calcMass" type="number" value="45" min="5" step="1" />
+                </label>
+              </div>
+              <div class="calc-outputs">
+                <div><small data-i18n="calcOutE">单体能量</small><strong id="outWh">7.38 Wh</strong></div>
+                <div><small data-i18n="calcOutEd">质量能量密度</small><strong id="outWhKg">164.0 Wh/kg</strong></div>
+                <div><small data-i18n="calcOutKj">等效电能</small><strong id="outKj">26.57 kJ</strong></div>
+              </div>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://jefferylegolas.github.io/Battery-Atlas/" target="_blank" rel="noopener" data-i18n="t3Link">前往完整版 Battery Atlas ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Services & Custom Automation (Side-Hustle Monetization Engine) -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="svcKicker">ENGINEERING AUTOMATION &amp; TECHNICAL SERVICES</span>
+            <h2 data-i18n="svcTitle">科研数据处理、仿真脚本与交互作品集定制</h2>
+            <p class="section-desc" data-i18n="svcDesc">
+              如果你的课题组、实验室或硬件团队每天还在手工整理 Origin/Excel 表格、重复点鼠标跑仿真，或者需要把硬核技术成果包装成可交互网页——我可以帮你用代码与 AI 工作流一次自动化解决。
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <span class="svc-num">01</span>
+            <h3 data-i18n="s1Title">实验数据自动清洗与论文级批量出图</h3>
+            <p data-i18n="s1Desc">
+              针对电池充放电、ARC、DSC、TGA、XRD 及半导体 B1500A I-V/C-V 等杂乱原始数据，定制一键运行的 Python / MATLAB 管线或网页小工具，自动去噪、提特征、批量输出高清矢量图与标准报告。
+            </p>
+            <div class="svc-deliverables" data-i18n="s1Del">交付：可复用脚本 + 使用说明 + 可选本地 Web 界面</div>
+          </div>
+
+          <div class="service-card">
+            <span class="svc-num">02</span>
+            <h3 data-i18n="s2Title">COMSOL / FEMM 参数化建模与批量扫参</h3>
+            <p data-i18n="s2Desc">
+              用 MATLAB / Python 自动化驱动 FEMM 电磁仿真或 COMSOL 热-电化学耦合参数敏感性分析，替代枯燥手工建模，快速输出 MTPA 曲线、热失控热点分布与设计优化报告。
+            </p>
+            <div class="svc-deliverables" data-i18n="s2Del">交付：参数化建模代码 + 批量后处理图表 + 英文/中文技术文档</div>
+          </div>
+
+          <div class="service-card">
+            <span class="svc-num">03</span>
+            <h3 data-i18n="s3Title">交互式学术主页 / 硬件产品技术展厅</h3>
+            <p data-i18n="s3Desc">
+              把长篇论文、实验室主页或初创硬科技产品白皮书，重构为支持中英双语、可拖拽参数、带实时交互图表与 3D 拆解的现代 Web 展示站（零服务器成本，可直接托管 GitHub Pages）。
+            </p>
+            <div class="svc-deliverables" data-i18n="s3Del">交付：纯静态源码仓库 + GitHub Pages 上线部署指导</div>
+          </div>
+
+          <div class="service-card">
+            <span class="svc-num">04</span>
+            <h3 data-i18n="s4Title">硬科技技术调研与产业链量化分析</h3>
+            <p data-i18n="s4Desc">
+              结合 UCL 电化学/电力电子工程背景与二级市场行研经验，围绕动力/储能电池、宽禁带功率半导体（GaN/SiC）、电驱与算力供电产业链，输出穿透物理机理与成本盈利模型的中英文研究简报。
+            </p>
+            <div class="svc-deliverables" data-i18n="s4Del">交付：技术路线对比 + 成本/敏感性模型 + 可视化报告</div>
+          </div>
+        </div>
+
+        <!-- Interactive Scope & Inquiry Helper -->
+        <div class="scope-box">
+          <div class="scope-left">
+            <span class="section-kicker" data-i18n="scopeKicker">QUICK BRIEF GENERATOR</span>
+            <h3 data-i18n="scopeTitle">30 秒生成合作需求摘要，一键发邮件沟通</h3>
+            <p data-i18n="scopeDesc">勾选你需要的服务类型与紧急程度，系统自动生成清晰的需求草稿，方便直接沟通周期与报价（高校在读硕博/早期团队提供友好支持价）。</p>
+          </div>
+          <div class="scope-right">
+            <div class="scope-chips" id="scopeChips">
+              <button type="button" class="scope-chip active" data-val="实验数据自动化清洗与绘图" data-en="Lab Data Pipeline & Plotting" data-i18n="sc1">数据自动化与绘图</button>
+              <button type="button" class="scope-chip" data-val="FEMM / COMSOL 参数化仿真脚本" data-en="FEMM / COMSOL Parametric Scripting" data-i18n="sc2">仿真参数化脚本</button>
+              <button type="button" class="scope-chip" data-val="交互式学术/项目网站定制" data-en="Interactive Research / Portfolio Site" data-i18n="sc3">交互项目网站定制</button>
+              <button type="button" class="scope-chip" data-val="硬科技技术/产业链调研" data-en="Hard-Tech / Supply Chain Research" data-i18n="sc4">技术与产业链调研</button>
+            </div>
+            <div class="scope-actions">
+              <a id="mailtoBrief" class="btn btn-primary btn-sm" href="mailto:stlmvp@163.com" data-i18n="btnSendBrief">生成邮件草稿发送 ↗</a>
+              <button id="copyEmailBtn" class="btn btn-secondary btn-sm" type="button" data-i18n="btnCopyEmail">复制邮箱 stlmvp@163.com</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background & Target Roles -->
+    <section id="profile" class="section section-alt">
+      <div class="container profile-grid">
+        <div>
+          <span class="section-kicker" data-i18n="profKicker">ACADEMIC &amp; INDUSTRY TRACK RECORD</span>
+          <h2 data-i18n="profTitle">教育背景与跨学科经历</h2>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-date">2025.09 – 2026.12</div>
+              <div class="tl-body">
+                <h4 data-i18n="ed1Title">英国伦敦大学学院 (UCL) · 电化学推进系统 硕士</h4>
+                <p data-i18n="ed1Desc">系统修读电化学能量转换与存储、电池热管理与安全、电机设计、电力电子与多物理场建模；独立完成圆柱锂电池热失控异常电压硕士论文及 8 极 IPMSM 电机参数化设计项目。</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2022.09 – 2025.07</div>
+              <div class="tl-body">
+                <h4 data-i18n="ed2Title">英国利物浦大学 · 计算机科学与电子工程 本科</h4>
+                <p data-i18n="ed2Desc">CS + EE 跨学科工程训练；掌握 STM32、BUCK/BOOST 功率电路、示波器与 B1500A 半导体参数分析，毕业设计聚焦航天用准垂直 GaN 肖特基辐射探测器电学表征。</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2023.06 – 2023.09</div>
+              <div class="tl-body">
+                <h4 data-i18n="ed3Title">上海慈阳投资管理有限公司 · 证券/期货行业研究员（实习）</h4>
+                <p data-i18n="ed3Desc">覆盖动力/储能电池、光伏风电及英伟达算力服务器产业链，跟踪宁德时代、阳光电源、天齐锂业等龙头财报与产能周期，构建财务预测与情景敏感性模型。</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-date">2020.09 – 2022.07</div>
+              <div class="tl-body">
+                <h4 data-i18n="ed4Title">西交利物浦大学 · 计算机科学与技术 本科</h4>
+                <p data-i18n="ed4Desc">扎实的计算机科学、算法与软件开发基础，具备将传统硬件/实验流程转化为自动化代码工具的核心能力。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-col">
+          <span class="section-kicker" data-i18n="roleKicker">TARGET FULL-TIME ROLES &amp; CORE STACK</span>
+          <h2 data-i18n="roleTitle">聚焦方向与技术栈</h2>
+
+          <div class="focus-cards">
+            <div class="focus-card">
+              <strong data-i18n="r1Title">方向 A · 电池安全 / 热管理仿真 / BMS 预警算法</strong>
+              <p data-i18n="r1Desc">ARC / DSC / TGA / XRD 失效表征、COMSOL 热-电化学耦合建模、Python/MATLAB 多信号异常检测。</p>
+            </div>
+            <div class="focus-card">
+              <strong data-i18n="r2Title">方向 B · 功率器件 (GaN) / 电源测试验证 / FAE 与系统应用</strong>
+              <p data-i18n="r2Desc">B1500A I-V/C-V 参数提取、BUCK/BOOST 硬件调试、宽禁带器件在 AI 算力供电与高可靠场景评估。</p>
+            </div>
+            <div class="focus-card">
+              <strong data-i18n="r3Title">方向 C · 硬科技产业研究 / 企业战投 / 解决方案架构</strong>
+              <p data-i18n="r3Desc">新能源、功率半导体与具身智能执行器赛道的底层机理拆解、成本穿透模型与中英文专业交付。</p>
+            </div>
+          </div>
+
+          <div class="stack-box">
+            <div class="stack-group">
+              <small data-i18n="sk1">仿真与编程</small>
+              <div class="tag-row"><span>Python</span><span>MATLAB</span><span>COMSOL</span><span>FEMM</span><span>Origin</span><span>HTML/JS/Three.js</span></div>
+            </div>
+            <div class="stack-group">
+              <small data-i18n="sk2">实验与表征</small>
+              <div class="tag-row"><span>HEL BTC130 ARC</span><span>X-ray CT</span><span>XRD</span><span>DSC / TGA</span><span>Keysight B1500A</span><span>STM32 / 示波器</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong class="footer-name">Tianli Shi · 史天立</strong>
+          <p class="footer-note" data-i18n="footerNote">欢迎全职岗位面试邀约、科研数据自动化定制与开源工具协作。</p>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:stlmvp@163.com">stlmvp@163.com</a>
+          <a href="https://github.com/JefferyLegolas" target="_blank" rel="noopener">GitHub @JefferyLegolas ↗</a>
+          <a data-site-link="battery" href="https://jefferylegolas.github.io/lithium-battery-thesis/" data-i18n="fLinkBat">锂电池实验室</a>
+          <a data-site-link="gan" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/" data-i18n="fLinkGan">GaN 器件平台</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
