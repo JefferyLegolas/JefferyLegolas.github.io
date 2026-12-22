@@ -391,18 +391,18 @@
     const yOf = (v) => pad.t + ph - (v / 4.5) * ph;
 
     // Grid
-    ctx.strokeStyle = "rgba(148,163,184,0.12)";
+    ctx.strokeStyle = "rgba(244,244,237,0.12)";
     ctx.lineWidth = 1;
     [0, 1, 2, 3, 4].forEach((v) => {
       const y = yOf(v);
       ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#a6aea0";
       ctx.font = "10px ui-monospace, monospace";
       ctx.fillText(`${v}V`, 8, y + 3);
     });
 
     // Post-overload shading (>26.6h)
-    ctx.fillStyle = "rgba(244, 63, 94, 0.12)";
+    ctx.fillStyle = "rgba(224, 90, 58, 0.2)";
     ctx.fillRect(xOf(26.6), pad.t, xOf(28) - xOf(26.6), ph);
 
     // Event verticals
@@ -413,8 +413,8 @@
       ctx.beginPath(); ctx.moveTo(xOf(t), pad.t); ctx.lineTo(xOf(t), pad.t + ph); ctx.stroke();
       ctx.restore();
     };
-    drawMarker(19.6, "rgba(245,158,11,0.7)");
-    drawMarker(23.6, "rgba(244,63,94,0.7)");
+    drawMarker(19.6, "rgba(229,169,59,0.75)");
+    drawMarker(23.6, "rgba(224,90,58,0.8)");
 
     // Curve data faithful to Thesis Fig 4.13 / Table 4.1
     const pts = [
@@ -424,22 +424,19 @@
       [25.6, 3.15], [26.2, 3.46], [26.6, 3.40]
     ];
 
-    // Area gradient
-    const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
-    grad.addColorStop(0, "rgba(45,212,191,0.22)");
-    grad.addColorStop(1, "rgba(45,212,191,0.0)");
+    // Flat subtle tint under curve (no neon glow)
     ctx.beginPath();
     ctx.moveTo(xOf(pts[0][0]), yOf(0));
     pts.forEach(([t, v]) => ctx.lineTo(xOf(t), yOf(v)));
     ctx.lineTo(xOf(pts[pts.length - 1][0]), yOf(0));
     ctx.closePath();
-    ctx.fillStyle = grad;
+    ctx.fillStyle = "rgba(210, 255, 0, 0.08)";
     ctx.fill();
 
-    // Main stroke
+    // Main stroke (Racing Lime on Matte Carbon)
     ctx.beginPath();
     pts.forEach(([t, v], idx) => (idx === 0 ? ctx.moveTo(xOf(t), yOf(v)) : ctx.lineTo(xOf(t), yOf(v))));
-    ctx.strokeStyle = "#2dd4bf";
+    ctx.strokeStyle = "#d2ff00";
     ctx.lineWidth = 2.2;
     ctx.stroke();
 
@@ -448,7 +445,7 @@
     ctx.moveTo(xOf(26.6), yOf(3.40));
     ctx.lineTo(xOf(26.75), yOf(0.15));
     ctx.lineTo(xOf(28), yOf(0.14));
-    ctx.strokeStyle = "rgba(148,163,184,0.45)";
+    ctx.strokeStyle = "rgba(166,174,160,0.5)";
     ctx.setLineDash([4, 3]);
     ctx.lineWidth = 1.5;
     ctx.stroke();
@@ -458,14 +455,14 @@
     const drawDot = (t, v, color) => {
       ctx.beginPath(); ctx.arc(xOf(t), yOf(v), 4, 0, Math.PI * 2);
       ctx.fillStyle = color; ctx.fill();
-      ctx.strokeStyle = "#080f1a"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.strokeStyle = "#111513"; ctx.lineWidth = 1.5; ctx.stroke();
     };
-    drawDot(19.65, 2.48, "#f59e0b");
-    drawDot(23.65, 0.20, "#f43f5e");
-    drawDot(26.2, 3.46, "#38bdf8");
+    drawDot(19.65, 2.48, "#e5a93b");
+    drawDot(23.65, 0.20, "#e05a3a");
+    drawDot(26.2, 3.46, "#f4f4ed");
 
     // X-axis ticks
-    ctx.fillStyle = "#64748b";
+    ctx.fillStyle = "#a6aea0";
     ctx.font = "10px ui-monospace, monospace";
     [0, 8, 16, 20, 24, 27].forEach((t) => {
       ctx.fillText(`${t}h`, xOf(t) - 6, h - 6);
