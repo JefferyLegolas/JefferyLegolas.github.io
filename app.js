@@ -278,11 +278,14 @@
     },
   };
 
-  let currentLang = localStorage.getItem("tianli_lang") || "zh";
+  let currentLang = localStorage.getItem("tianli_lang_pref") || "en";
 
-  function applyLang(lang) {
+  function applyLang(lang, persist = false) {
     currentLang = lang;
-    localStorage.setItem("tianli_lang", lang);
+    if (persist) {
+      localStorage.setItem("tianli_lang_pref", lang);
+      localStorage.setItem("tianli_lang", lang);
+    }
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
     const dict = i18n[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -296,7 +299,7 @@
   }
 
   document.getElementById("langToggle").addEventListener("click", () => {
-    applyLang(currentLang === "zh" ? "en" : "zh");
+    applyLang(currentLang === "zh" ? "en" : "zh", true);
   });
 
   // Project filter
