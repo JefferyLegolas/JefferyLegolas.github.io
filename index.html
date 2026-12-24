@@ -7,6 +7,7 @@
   <meta name="description" content="Tianli Shi (史天立) — UCL MSc Electrochemical Propulsion Systems, University of Liverpool CS & EE. Interactive battery safety diagnostics, GaN device characterization, motor design, and open browser-based lab analysis tools." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23111513'/%3E%3Cpath d='M12 44 L24 20 L36 38 L50 16' stroke='%23d2ff00' stroke-width='5' fill='none' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./motion-pack.css" />
 </head>
 <body>
   <!-- Kinetic Lime Curtain Preloader (auto-skips on reduced motion / repeat session visits) -->
@@ -36,7 +37,7 @@
   <header class="topbar" id="topbar">
     <div class="topbar-progress" id="topbarProgress" aria-hidden="true"></div>
     <div class="container topbar-inner">
-      <a href="#top" class="brand" data-cursor="TOP ↑">
+      <a href="#top" class="brand" data-magnetic data-cursor="TOP ↑">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <strong>Tianli Shi</strong>
@@ -65,9 +66,9 @@
           <span class="lang-pill active" data-lang-label="en">EN</span>
         </button>
 
-        <a class="cta-lime-pill magnetic" href="#tools" data-split-hover data-cursor="TOOLS" data-i18n="navCtaTools">LAB TOOLS</a>
+        <a class="cta-lime-pill magnetic" href="#tools" data-magnetic data-split-hover data-cursor="TOOLS" data-i18n="navCtaTools">LAB TOOLS</a>
 
-        <button id="menuToggle" class="menu-square magnetic" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer" data-cursor="MENU">
+        <button id="menuToggle" class="menu-square magnetic" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navDrawer" data-magnetic data-cursor="MENU">
           <svg class="menu-ring-svg" viewBox="0 0 42 42" aria-hidden="true">
             <rect class="menu-ring-track" x="1.5" y="1.5" width="39" height="39" rx="2" />
             <rect id="menuRingFill" class="menu-ring-fill" x="1.5" y="1.5" width="39" height="39" rx="2" />
@@ -146,7 +147,7 @@
 
       <!-- Right Stacked Display Navigation -->
       <div class="drawer-nav-col">
-        <div class="drawer-links" id="drawerLinks">
+        <div class="drawer-links" id="drawerLinks" data-stagger>
           <a href="#top" class="drawer-link active" data-target-preview="1">
             <span class="dl-num">01</span>
             <span class="dl-text" data-i18n="dlHome">HOME</span>
@@ -191,8 +192,11 @@
 
   <main id="top">
     <!-- Hero Section with Subtle Parallax Topographic Field Contours -->
-    <section class="hero" data-section-label="01 / LAB">
-      <svg id="heroTopo" class="hero-topo" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <section class="hero" data-section-label="01 / LAB" data-nav-theme="light" data-hero-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-180">ELECTROCHEMICAL // LAB</span>
+      </div>
+      <svg id="heroTopo" class="hero-topo" data-parallax="28" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M-80 120 C 260 20, 560 240, 940 110 C 1180 30, 1340 90, 1520 140" />
         <path d="M-80 260 C 240 170, 580 370, 960 230 C 1220 135, 1360 210, 1520 260" />
         <path d="M-80 420 C 280 330, 620 510, 980 375 C 1240 280, 1380 360, 1520 420" />
@@ -200,13 +204,13 @@
       </svg>
 
       <div class="container hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy" data-parallax="-18">
           <div class="eyebrow reveal-wipe">
             <span class="pulse-dot"></span>
             <span data-i18n="heroBadge">Open to 2027 Full-Time R&amp;D Roles &amp; Lab Automation Consulting</span>
           </div>
 
-          <h1 data-i18n="heroTitle">
+          <h1 data-i18n="heroTitle" data-kinetic-text>
             Bridging <span class="accent-teal">Electrochemical &amp; Power Physics</span>, <span class="accent-sky">Interactive Tools</span> &amp; Industry Insight
           </h1>
 
@@ -215,33 +219,33 @@
           </p>
 
           <div class="hero-cta reveal-up">
-            <a href="#projects" class="btn btn-primary magnetic" data-split-hover data-cursor="EXPLORE" data-i18n="heroCtaPrimary">Explore Projects ↓</a>
-            <a href="#tools" class="btn btn-secondary magnetic" data-split-hover data-cursor="TOOLS" data-i18n="heroCtaTools">Free Lab Tools</a>
-            <a href="#services" class="btn btn-ghost magnetic" data-cursor="HIRE" data-i18n="heroCtaServices">Custom Scripting →</a>
+            <a href="#projects" class="btn btn-primary magnetic" data-magnetic data-split-hover data-cursor="EXPLORE" data-i18n="heroCtaPrimary">Explore Projects ↓</a>
+            <a href="#tools" class="btn btn-secondary magnetic" data-magnetic data-split-hover data-cursor="TOOLS" data-i18n="heroCtaTools">Free Lab Tools</a>
+            <a href="#services" class="btn btn-ghost magnetic" data-magnetic data-cursor="HIRE" data-i18n="heroCtaServices">Custom Scripting →</a>
           </div>
 
-          <div class="hero-metrics reveal-up">
+          <div class="hero-metrics reveal-up" data-stagger>
             <div class="metric-card">
-              <span class="metric-val" data-count-to="5">5</span>
+              <span class="metric-val" data-count-to="5" data-countup>5</span>
               <span class="metric-label" data-i18n="mRepos">Public Engineering Repos</span>
             </div>
             <div class="metric-card">
-              <span class="metric-val" data-count-to="2">2</span>
+              <span class="metric-val" data-count-to="2" data-countup>2</span>
               <span class="metric-label" data-i18n="mTools">Client-Side Lab Tools</span>
             </div>
             <div class="metric-card">
-              <span class="metric-val">4<small>+</small></span>
+              <span class="metric-val" data-countup>4<small>+</small></span>
               <span class="metric-label" data-i18n="mDomains">Battery · GaN · Motor · Research</span>
             </div>
             <div class="metric-card">
-              <span class="metric-val">IELTS 7</span>
+              <span class="metric-val" data-countup>IELTS 7</span>
               <span class="metric-label" data-i18n="mEnglish">Bilingual EN / ZH Delivery</span>
             </div>
           </div>
         </div>
 
         <!-- Interactive Scrubbable Dual-Mode Telemetry Workbench -->
-        <aside class="hero-panel chamfer-box reveal-up" aria-label="Interactive Engineering Workbench Snapshot">
+        <aside class="hero-panel chamfer-box reveal-up" data-curtain="diag" data-parallax="24" data-tilt aria-label="Interactive Engineering Workbench Snapshot">
           <div class="panel-header">
             <div class="panel-dots"><span></span><span></span><span></span></div>
             <div class="panel-mode-tabs" role="tablist" aria-label="Telemetry chart mode">
@@ -320,11 +324,11 @@
     </div>
 
     <!-- Sticky Split-Track Editorial Showcase (Lando Norris ON TRACK / OFF TRACK Inspired) -->
-    <section id="track" class="section track-section" data-section-label="02 / BENCH">
+    <section id="track" class="section track-section" data-section-label="02 / BENCH" data-nav-theme="light" data-divider-wipe>
       <div class="container track-grid">
         <div class="track-sticky">
           <span class="section-kicker reveal-wipe" data-i18n="trackKicker">ON THE BENCH · IN THE FIELD</span>
-          <h2 class="track-headline" data-i18n="trackTitle">
+          <h2 class="track-headline" data-i18n="trackTitle" data-kinetic-text>
             Real hardware data, <span class="accent-teal">not</span> slide-deck theory.
           </h2>
           <p class="section-desc" data-i18n="trackDesc">
@@ -353,7 +357,7 @@
         </div>
 
         <div class="track-plates" id="trackPlates">
-          <article class="plate-card chamfer-card active" data-plate="01">
+          <article class="plate-card chamfer-card active" data-plate="01" data-curtain="left" data-vel-skew data-tilt>
             <div class="plate-head">
               <span class="plate-idx">PLATE 01 · UCL ARC LAB</span>
               <span class="plate-tag">~7.1 h LEAD TIME</span>
@@ -361,13 +365,13 @@
             <h3 data-i18n="pl1Title">Catching thermal runaway hours before temperature spikes</h3>
             <p data-i18n="pl1Desc">On 100% SOC BAK B18650CX-20M cells under HEL BTC130 adiabatic testing, terminal voltage flagged discrete internal-short precursors at 19.6 h (110 °C) and 23.6 h (125–130 °C), followed by a +3.2 V recovery before the 26.6 h overload boundary.</p>
             <div class="plate-stats">
-              <div><small>DROP 1</small><strong>3.98 → 2.48 V</strong></div>
-              <div><small>DROP 2</small><strong>2.25 → 0.20 V</strong></div>
-              <div><small>RECOVERY</small><strong>+3.2 V Peak</strong></div>
+              <div><small>DROP 1</small><strong data-countup>3.98 → 2.48 V</strong></div>
+              <div><small>DROP 2</small><strong data-countup>2.25 → 0.20 V</strong></div>
+              <div><small>RECOVERY</small><strong data-countup>+3.2 V Peak</strong></div>
             </div>
           </article>
 
-          <article class="plate-card chamfer-card" data-plate="02">
+          <article class="plate-card chamfer-card" data-plate="02" data-curtain="left" data-vel-skew data-tilt>
             <div class="plate-head">
               <span class="plate-idx">PLATE 02 · LIVERPOOL B1500A</span>
               <span class="plate-tag">300–500 K SWEEP</span>
@@ -375,13 +379,13 @@
             <h3 data-i18n="pl2Title">Quantifying the SiO₂ passivation trade-off on space-grade GaN</h3>
             <p data-i18n="pl2Desc">Measured quasi-vertical GaN Schottky diodes across 300–500 K: SiO₂ passivation raised effective barrier height from 0.3979 to 0.6605 eV at 500 K and suppressed reverse VRH leakage, while doubling specific on-resistance (4.22 vs 2.02 mΩ·cm²).</p>
             <div class="plate-stats">
-              <div><small>ΦB @ 300K</small><strong>0.7497 eV</strong></div>
-              <div><small>ΦB @ 500K</small><strong>+66% Retention</strong></div>
-              <div><small>DONOR ND</small><strong>1.34×10¹⁶ cm⁻³</strong></div>
+              <div><small>ΦB @ 300K</small><strong data-countup>0.7497 eV</strong></div>
+              <div><small>ΦB @ 500K</small><strong data-countup>+66% Retention</strong></div>
+              <div><small>DONOR ND</small><strong data-countup>1.34×10¹⁶ cm⁻³</strong></div>
             </div>
           </article>
 
-          <article class="plate-card chamfer-card" data-plate="03">
+          <article class="plate-card chamfer-card" data-plate="03" data-curtain="left" data-vel-skew data-tilt>
             <div class="plate-head">
               <span class="plate-idx">PLATE 03 · MATLAB × FEMM</span>
               <span class="plate-tag">37 PHASE ANGLES</span>
@@ -389,13 +393,13 @@
             <h3 data-i18n="pl3Title">Automating nonlinear V-type IPMSM torque optimization</h3>
             <p data-i18n="pl3Desc">Replaced manual finite-element geometry clicks with a parameterized MATLAB–FEMM script accounting for M-19 silicon steel saturation and slotting effects, sweeping 0–360° current phase to pinpoint the ~3.5 N·m MTPA locus.</p>
             <div class="plate-stats">
-              <div><small>TOPOLOGY</small><strong>8-Pole / 24-Slot</strong></div>
-              <div><small>MTPA PEAK</small><strong>~3.5 N·m</strong></div>
+              <div><small>TOPOLOGY</small><strong data-countup>8-Pole / 24-Slot</strong></div>
+              <div><small>MTPA PEAK</small><strong data-countup>~3.5 N·m</strong></div>
               <div><small>SOLVER</small><strong>Maxwell Tensor</strong></div>
             </div>
           </article>
 
-          <article class="plate-card chamfer-card" data-plate="04">
+          <article class="plate-card chamfer-card" data-plate="04" data-curtain="left" data-vel-skew data-tilt>
             <div class="plate-head">
               <span class="plate-idx">PLATE 04 · BUY-SIDE RESEARCH</span>
               <span class="plate-tag">PHYSICS → P&amp;L</span>
@@ -403,9 +407,9 @@
             <h3 data-i18n="pl4Title">Translating device efficiency into real supply-chain economics</h3>
             <p data-i18n="pl4Desc">Combined lab physics with buy-side modeling across CATL, Sungrow, Tianqi Lithium, and the NVIDIA 800V AI rack power chain — quantifying how +2.4% GaN PSU efficiency saves ~2.54 MW (~$1.78M/yr) per 100 MW cluster.</p>
             <div class="plate-stats">
-              <div><small>LFP LCE SENS.</small><strong>1.72 pp / 10k RMB</strong></div>
-              <div><small>AI RACK POWER</small><strong>40 → 300 kW</strong></div>
-              <div><small>CLUSTER SAVING</small><strong>~$1.78M / yr</strong></div>
+              <div><small>LFP LCE SENS.</small><strong data-countup>1.72 pp / 10k RMB</strong></div>
+              <div><small>AI RACK POWER</small><strong data-countup>40 → 300 kW</strong></div>
+              <div><small>CLUSTER SAVING</small><strong data-countup>~$1.78M / yr</strong></div>
             </div>
           </article>
         </div>
@@ -413,27 +417,30 @@
     </section>
 
     <!-- Projects Portfolio Matrix (Staggered Chamfered Frames with Neon-Lime Borders) -->
-    <section id="projects" class="section section-paper-2" data-section-label="03 / PROJECTS">
+    <section id="projects" class="section section-paper-2" data-section-label="03 / PROJECTS" data-nav-theme="light" data-divider-wipe>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="180">03 // HARD-TECH SYSTEMS</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker reveal-wipe" data-i18n="projKicker">INTERACTIVE ENGINEERING PORTFOLIO</span>
-            <h2 data-i18n="projTitle">Five Hard-Tech Engineering &amp; Visualization Projects</h2>
+            <h2 data-i18n="projTitle" data-kinetic-text>Five Hard-Tech Engineering &amp; Visualization Projects</h2>
             <p class="section-desc" data-i18n="projDesc">
               Built directly on real experimental datasets, finite-element simulations, and engineering databases — ready for live browser inspection.
             </p>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Project filters">
-            <button class="filter-btn active" data-filter="all" type="button" data-i18n="fAll">All (5)</button>
-            <button class="filter-btn" data-filter="battery" type="button" data-i18n="fBattery">Battery &amp; Safety</button>
-            <button class="filter-btn" data-filter="power" type="button" data-i18n="fPower">Power Devices</button>
-            <button class="filter-btn" data-filter="motor" type="button" data-i18n="fMotor">Motor &amp; EV</button>
+            <button class="filter-btn active" data-filter="all" data-magnetic type="button" data-i18n="fAll">All (5)</button>
+            <button class="filter-btn" data-filter="battery" data-magnetic type="button" data-i18n="fBattery">Battery &amp; Safety</button>
+            <button class="filter-btn" data-filter="power" data-magnetic type="button" data-i18n="fPower">Power Devices</button>
+            <button class="filter-btn" data-filter="motor" data-magnetic type="button" data-i18n="fMotor">Motor &amp; EV</button>
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
+        <div class="projects-grid" id="projectsGrid" data-grid-focus data-stagger>
           <!-- Project 1: Battery Thermal Runaway -->
-          <article class="project-card featured chamfer-card reveal-up" data-category="battery" data-cursor="LAB ↗">
+          <article class="project-card featured chamfer-card reveal-up" data-category="battery" data-curtain="diag" data-vel-skew data-tilt data-hover-preview data-preview-code="PRJ-01 // UCL" data-preview-metric="LEAD ~7.1 h · 3.98→0.20→3.45 V" data-preview-tag="ARC / CT / BMS" data-cursor="LAB ↗">
             <div class="card-top">
               <span class="badge badge-teal" data-i18n="p1Badge">Flagship · UCL MSc Thesis</span>
               <span class="card-year">01 // 2026</span>
@@ -443,21 +450,21 @@
               Combined ARC adiabatic calorimetry, X-ray CT, XRD, DSC, and TGA on 100% SOC BAK B18650CX-20M (LMFP/NMC) cells. Revealed two discrete voltage drops (19.6 h &amp; 23.6 h) and a 3.2 V non-monotonic recovery preceding thermal runaway.
             </p>
             <div class="card-metrics">
-              <div><small data-i18n="p1M1L">Early Warning Lead</small><strong>~7.1 h / ~3.1 h</strong></div>
-              <div><small data-i18n="p1M2L">Voltage Signature</small><strong>3.98→2.48→0.20→3.45 V</strong></div>
+              <div><small data-i18n="p1M1L">Early Warning Lead</small><strong data-countup>~7.1 h / ~3.1 h</strong></div>
+              <div><small data-i18n="p1M2L">Voltage Signature</small><strong data-countup>3.98→2.48→0.20→3.45 V</strong></div>
               <div><small data-i18n="p1M3L">Embedded Tool</small><strong data-i18n="p1M3V">BMS Replay + CSV Detector</strong></div>
             </div>
             <div class="tag-row">
               <span>ARC</span><span>X-ray CT</span><span>XRD / DSC / TGA</span><span>BMS Early Warning</span><span>Python / MATLAB</span>
             </div>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm slip-arrow" data-site-link="battery" href="https://jefferylegolas.github.io/lithium-battery-thesis/"><span data-i18n="btnOpenLab">Open Interactive Lab</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/lithium-battery-thesis" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-primary btn-sm slip-arrow" data-magnetic data-site-link="battery" href="https://jefferylegolas.github.io/lithium-battery-thesis/"><span data-i18n="btnOpenLab">Open Interactive Lab</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+              <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/lithium-battery-thesis" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
 
           <!-- Project 2: GaN Schottky -->
-          <article class="project-card featured chamfer-card reveal-up" data-category="power" data-cursor="LAB ↗">
+          <article class="project-card featured chamfer-card reveal-up" data-category="power" data-curtain="diag" data-vel-skew data-tilt data-hover-preview data-preview-code="PRJ-02 // LIV" data-preview-metric="ΦB 0.6605 eV @ 500 K · +66%" data-preview-tag="B1500A / SBD" data-cursor="LAB ↗">
             <div class="card-top">
               <span class="badge badge-sky" data-i18n="p2Badge">Flagship · Liverpool BEng Thesis</span>
               <span class="card-year">02 // 2025</span>
@@ -467,21 +474,21 @@
               Quantified the SiO₂ passivation trade-off across forward I–V, C–V, and reverse Variable Range Hopping (VRH) leakage using B1500A measurements, paired with a client-side I–V / C–V parameter extraction tool.
             </p>
             <div class="card-metrics">
-              <div><small data-i18n="p2M1L">Barrier Height (500 K)</small><strong>0.6605 vs 0.3979 eV</strong></div>
-              <div><small data-i18n="p2M2L">On-Resistance Trade-off</small><strong>4.22 vs 2.02 mΩ·cm²</strong></div>
+              <div><small data-i18n="p2M1L">Barrier Height (500 K)</small><strong data-countup>0.6605 vs 0.3979 eV</strong></div>
+              <div><small data-i18n="p2M2L">On-Resistance Trade-off</small><strong data-countup>4.22 vs 2.02 mΩ·cm²</strong></div>
               <div><small data-i18n="p2M3L">Embedded Tool</small><strong data-i18n="p2M3V">I–V / C–V CSV Extractor</strong></div>
             </div>
             <div class="tag-row">
               <span>GaN SBD</span><span>B1500A</span><span>I-V / C-V</span><span>VRH Transport</span><span>SiO₂ Passivation</span>
             </div>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm slip-arrow" data-site-link="gan" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/"><span data-i18n="btnOpenLab">Open Interactive Lab</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/gan-schottky-radiation-detector" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-primary btn-sm slip-arrow" data-magnetic data-site-link="gan" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/"><span data-i18n="btnOpenLab">Open Interactive Lab</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+              <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/gan-schottky-radiation-detector" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
 
           <!-- Project 3: IPMSM Motor Design -->
-          <article class="project-card chamfer-card reveal-up" data-category="motor" data-cursor="DEMO ↗">
+          <article class="project-card chamfer-card reveal-up" data-category="motor" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="PRJ-03 // FEA" data-preview-metric="8P/24S · MTPA ~3.5 N·m (37 PTS)" data-preview-tag="MATLAB × FEMM" data-cursor="DEMO ↗">
             <div class="card-top">
               <span class="badge badge-amber" data-i18n="p3Badge">Electromagnetic Motor Design</span>
               <span class="card-year">03 // 2026</span>
@@ -494,13 +501,13 @@
               <span>IPMSM</span><span>MATLAB</span><span>FEMM FEA</span><span>MTPA</span><span>EM Torque</span>
             </div>
             <div class="card-actions">
-              <a class="btn btn-secondary btn-sm slip-arrow" href="https://jefferylegolas.github.io/ipmsm-motor-design/" target="_blank" rel="noopener"><span data-i18n="btnViewLive">View Live Demo</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/ipmsm-motor-design" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-secondary btn-sm slip-arrow" data-magnetic href="https://jefferylegolas.github.io/ipmsm-motor-design/" target="_blank" rel="noopener"><span data-i18n="btnViewLive">View Live Demo</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+              <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/ipmsm-motor-design" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
 
           <!-- Project 4: EV 3D Teardown -->
-          <article class="project-card chamfer-card reveal-up" data-category="motor battery" data-cursor="3D ↗">
+          <article class="project-card chamfer-card reveal-up" data-category="motor battery" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="PRJ-04 // 3D" data-preview-metric="20 POWERTRAIN NODES · 5 CHEMISTRIES" data-preview-tag="THREE.JS WEBGL" data-cursor="3D ↗">
             <div class="card-top">
               <span class="badge badge-indigo" data-i18n="p4Badge">3D Engineering Visualization</span>
               <span class="card-year">04 // 2026</span>
@@ -513,13 +520,13 @@
               <span>Three.js</span><span>WebGL 3D</span><span>EV Powertrain</span><span>5 Chemistries</span>
             </div>
             <div class="card-actions">
-              <a class="btn btn-secondary btn-sm slip-arrow" href="https://jefferylegolas.github.io/ev-teardown/" target="_blank" rel="noopener"><span data-i18n="btnViewLive">View Live Demo</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/ev-teardown" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-secondary btn-sm slip-arrow" data-magnetic href="https://jefferylegolas.github.io/ev-teardown/" target="_blank" rel="noopener"><span data-i18n="btnViewLive">View Live Demo</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+              <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/ev-teardown" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
 
           <!-- Project 5: Battery Atlas -->
-          <article class="project-card chamfer-card reveal-up" data-category="battery" data-cursor="OPEN ↗">
+          <article class="project-card chamfer-card reveal-up" data-category="battery" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="PRJ-05 // LAB" data-preview-metric="LFP · LMFP · NMC · NCA BENCHMARK" data-preview-tag="OPEN SOURCE" data-cursor="OPEN ↗">
             <div class="card-top">
               <span class="badge badge-teal" data-i18n="p5Badge">Open Electrochemistry Tool</span>
               <span class="card-year">05 // 2026</span>
@@ -532,8 +539,8 @@
               <span>Battery Materials</span><span>LMFP / NMC / LFP</span><span>Benchmark</span><span>MIT Open Source</span>
             </div>
             <div class="card-actions">
-              <a class="btn btn-secondary btn-sm slip-arrow" href="https://jefferylegolas.github.io/Battery-Atlas/" target="_blank" rel="noopener"><span data-i18n="btnViewLive">View Live Demo</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/JefferyLegolas/Battery-Atlas" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-secondary btn-sm slip-arrow" data-magnetic href="https://jefferylegolas.github.io/Battery-Atlas/" target="_blank" rel="noopener"><span data-i18n="btnViewLive">View Live Demo</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+              <a class="btn btn-ghost btn-sm" data-magnetic href="https://github.com/JefferyLegolas/Battery-Atlas" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
           </article>
         </div>
@@ -541,12 +548,15 @@
     </section>
 
     <!-- Free Open Browser Engineering Tools (Deep Olive-Charcoal Surface) -->
-    <section id="tools" class="section section-alt" data-section-label="04 / TOOLS">
+    <section id="tools" class="section section-alt" data-section-label="04 / TOOLS" data-nav-theme="dark" data-divider-wipe data-dark-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-180">ZERO-INSTALL // LOCAL</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker reveal-wipe" data-i18n="toolsKicker">OPEN BROWSER LAB TOOLS · ZERO INSTALL</span>
-            <h2 data-i18n="toolsTitle">Free Client-Side Engineering Analysis Tools</h2>
+            <h2 data-i18n="toolsTitle" data-kinetic-text>Free Client-Side Engineering Analysis Tools</h2>
             <p class="section-desc" data-i18n="toolsDesc">
               Zero-install browser tools automating tedious experimental data cleaning, parameter extraction, and chemistry benchmarking. All computation runs locally in your browser — raw lab data never leaves your device.
             </p>
@@ -554,8 +564,8 @@
           <span class="privacy-pill" data-i18n="privacyPill">100% Local Processing · Drag &amp; Drop CSV</span>
         </div>
 
-        <div class="tools-grid">
-          <div class="tool-card chamfer-dark reveal-up" data-cursor="LAUNCH">
+        <div class="tools-grid" data-grid-focus data-stagger>
+          <div class="tool-card chamfer-dark reveal-up" data-curtain="up" data-vel-skew data-tilt data-cursor="LAUNCH">
             <div class="tool-icon tool-icon-teal">⚡</div>
             <div class="tool-meta">TOOL 01 · BATTERY SAFETY</div>
             <h3 data-i18n="t1Name">ARC Anomalous Voltage &amp; Pre-Runaway CSV Detector</h3>
@@ -567,10 +577,10 @@
               <li data-i18n="t1F2">Live lead-time comparison: temp-only vs. multi-signal BMS</li>
               <li data-i18n="t1F3">One-click JSON/CSV diagnostic export</li>
             </ul>
-            <a class="btn btn-primary btn-sm slip-arrow" data-site-link="battery-tool" href="https://jefferylegolas.github.io/lithium-battery-thesis/#csv-tool"><span data-i18n="btnLaunchTool">Launch Free Tool</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+            <a class="btn btn-primary btn-sm slip-arrow" data-magnetic data-site-link="battery-tool" href="https://jefferylegolas.github.io/lithium-battery-thesis/#csv-tool"><span data-i18n="btnLaunchTool">Launch Free Tool</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
           </div>
 
-          <div class="tool-card chamfer-dark reveal-up" data-cursor="LAUNCH">
+          <div class="tool-card chamfer-dark reveal-up" data-curtain="up" data-vel-skew data-tilt data-cursor="LAUNCH">
             <div class="tool-icon tool-icon-sky">◈</div>
             <div class="tool-meta">TOOL 02 · POWER SEMICONDUCTOR</div>
             <h3 data-i18n="t2Name">B1500A Schottky I–V / C–V Parameter Extractor</h3>
@@ -582,10 +592,10 @@
               <li data-i18n="t2F2">Live semi-log J–V and Mott-Schottky (1/C²–V) curves</li>
               <li data-i18n="t2F3">Export publication-ready parameter summaries</li>
             </ul>
-            <a class="btn btn-primary btn-sm slip-arrow" data-site-link="gan-tool" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/#extractor"><span data-i18n="btnLaunchTool">Launch Free Tool</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+            <a class="btn btn-primary btn-sm slip-arrow" data-magnetic data-site-link="gan-tool" href="https://jefferylegolas.github.io/gan-schottky-radiation-detector/#extractor"><span data-i18n="btnLaunchTool">Launch Free Tool</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
           </div>
 
-          <div class="tool-card chamfer-dark reveal-up">
+          <div class="tool-card chamfer-dark reveal-up" data-curtain="up" data-vel-skew data-tilt>
             <div class="tool-icon tool-icon-amber">❖</div>
             <div class="tool-meta">TOOL 03 · QUICK ESTIMATOR</div>
             <h3 data-i18n="t3Name">Quick Estimator: Cell Specific Energy &amp; Stored Joules</h3>
@@ -613,27 +623,30 @@
                 <div><small data-i18n="calcOutKj">Stored Energy</small><strong id="outKj">26.57 kJ</strong></div>
               </div>
             </div>
-            <a class="btn btn-ghost btn-sm slip-arrow" href="https://jefferylegolas.github.io/Battery-Atlas/" target="_blank" rel="noopener"><span data-i18n="t3Link">Open Full Battery Atlas</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
+            <a class="btn btn-ghost btn-sm slip-arrow" data-magnetic href="https://jefferylegolas.github.io/Battery-Atlas/" target="_blank" rel="noopener"><span data-i18n="t3Link">Open Full Battery Atlas</span><i class="arr-wrap" aria-hidden="true"><span>↗</span><span>↗</span></i></a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Technical Services & Custom Automation -->
-    <section id="services" class="section" data-section-label="05 / SERVICES">
+    <section id="services" class="section" data-section-label="05 / SERVICES" data-nav-theme="light" data-divider-wipe>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="180">AUTOMATION // PIPELINES</span>
+      </div>
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker reveal-wipe" data-i18n="svcKicker">ENGINEERING AUTOMATION &amp; TECHNICAL SERVICES</span>
-            <h2 data-i18n="svcTitle">Lab Data Automation, Parametric Scripting &amp; Interactive Showcases</h2>
+            <h2 data-i18n="svcTitle" data-kinetic-text>Lab Data Automation, Parametric Scripting &amp; Interactive Showcases</h2>
             <p class="section-desc" data-i18n="svcDesc">
               If your research group or hardware team still cleans Origin/Excel sheets by hand, runs repetitive GUI sweeps, or wants to turn a dense report into a live interactive web demo — I build clean, reproducible pipelines fast.
             </p>
           </div>
         </div>
 
-        <div class="services-grid">
-          <div class="service-card chamfer-card reveal-up">
+        <div class="services-grid" data-grid-focus data-stagger>
+          <div class="service-card chamfer-card reveal-up" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="SVC-01 // DATA" data-preview-metric="ARC · DSC · XRD · B1500A PIPELINES" data-preview-tag="PYTHON / MATLAB">
             <span class="svc-num">01</span>
             <h3 data-i18n="s1Title">Automated Lab Data Cleaning &amp; Publication Plotting</h3>
             <p data-i18n="s1Desc">
@@ -642,7 +655,7 @@
             <div class="svc-deliverables" data-i18n="s1Del">Deliverables: Reusable scripts + docs + optional browser UI</div>
           </div>
 
-          <div class="service-card chamfer-card reveal-up">
+          <div class="service-card chamfer-card reveal-up" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="SVC-02 // SIM" data-preview-metric="BATCH FEMM / COMSOL SWEEPS" data-preview-tag="PARAMETRIC FEA">
             <span class="svc-num">02</span>
             <h3 data-i18n="s2Title">COMSOL / FEMM Parametric Modeling &amp; Batch Sweeps</h3>
             <p data-i18n="s2Desc">
@@ -651,7 +664,7 @@
             <div class="svc-deliverables" data-i18n="s2Del">Deliverables: Parametric code + batch plots + EN/ZH report</div>
           </div>
 
-          <div class="service-card chamfer-card reveal-up">
+          <div class="service-card chamfer-card reveal-up" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="SVC-03 // WEB" data-preview-metric="BILINGUAL INTERACTIVE LAB SITES" data-preview-tag="ZERO SERVER COST">
             <span class="svc-num">03</span>
             <h3 data-i18n="s3Title">Interactive Research Websites &amp; Hardware Showcases</h3>
             <p data-i18n="s3Desc">
@@ -660,7 +673,7 @@
             <div class="svc-deliverables" data-i18n="s3Del">Deliverables: Static source repo + GitHub Pages deployment guide</div>
           </div>
 
-          <div class="service-card chamfer-card reveal-up">
+          <div class="service-card chamfer-card reveal-up" data-curtain="up" data-vel-skew data-tilt data-hover-preview data-preview-code="SVC-04 // DD" data-preview-metric="PHYSICS-TO-P&amp;L SENSITIVITY MODELS" data-preview-tag="HARD-TECH RESEARCH">
             <span class="svc-num">04</span>
             <h3 data-i18n="s4Title">Hard-Tech Technical Due Diligence &amp; Supply Chain Modeling</h3>
             <p data-i18n="s4Desc">
@@ -671,22 +684,22 @@
         </div>
 
         <!-- Interactive Scope & Inquiry Helper -->
-        <div class="scope-box chamfer-dark reveal-up">
+        <div class="scope-box chamfer-dark reveal-up" data-curtain="left">
           <div class="scope-left">
             <span class="section-kicker" data-i18n="scopeKicker">QUICK BRIEF GENERATOR</span>
-            <h3 data-i18n="scopeTitle">Draft a Project Inquiry in 30 Seconds</h3>
+            <h3 data-i18n="scopeTitle" data-kinetic-text>Draft a Project Inquiry in 30 Seconds</h3>
             <p data-i18n="scopeDesc">Select the services you need to generate a structured email draft for timeline and pricing discussion (academic-friendly rates for MSc/PhD labs).</p>
           </div>
           <div class="scope-right">
             <div class="scope-chips" id="scopeChips">
-              <button type="button" class="scope-chip active" data-val="实验数据自动化清洗与绘图" data-en="Lab Data Pipeline & Plotting" data-i18n="sc1">Data Pipeline &amp; Plotting</button>
-              <button type="button" class="scope-chip" data-val="FEMM / COMSOL 参数化仿真脚本" data-en="FEMM / COMSOL Parametric Scripting" data-i18n="sc2">Parametric Simulation</button>
-              <button type="button" class="scope-chip" data-val="交互式学术/项目网站定制" data-en="Interactive Research / Portfolio Site" data-i18n="sc3">Interactive Web Showcase</button>
-              <button type="button" class="scope-chip" data-val="硬科技技术/产业链调研" data-en="Hard-Tech / Supply Chain Research" data-i18n="sc4">Tech &amp; Industry Research</button>
+              <button type="button" class="scope-chip active" data-magnetic data-val="实验数据自动化清洗与绘图" data-en="Lab Data Pipeline & Plotting" data-i18n="sc1">Data Pipeline &amp; Plotting</button>
+              <button type="button" class="scope-chip" data-magnetic data-val="FEMM / COMSOL 参数化仿真脚本" data-en="FEMM / COMSOL Parametric Scripting" data-i18n="sc2">Parametric Simulation</button>
+              <button type="button" class="scope-chip" data-magnetic data-val="交互式学术/项目网站定制" data-en="Interactive Research / Portfolio Site" data-i18n="sc3">Interactive Web Showcase</button>
+              <button type="button" class="scope-chip" data-magnetic data-val="硬科技技术/产业链调研" data-en="Hard-Tech / Supply Chain Research" data-i18n="sc4">Tech &amp; Industry Research</button>
             </div>
             <div class="scope-actions">
-              <a id="mailtoBrief" class="btn btn-primary btn-sm magnetic" data-split-hover data-cursor="EMAIL" href="mailto:stlmvp@163.com" data-i18n="btnSendBrief">Open Pre-Filled Email</a>
-              <button id="copyEmailBtn" class="btn btn-secondary btn-sm magnetic" data-cursor="COPY" type="button" data-i18n="btnCopyEmail">Copy stlmvp@163.com</button>
+              <a id="mailtoBrief" class="btn btn-primary btn-sm magnetic" data-magnetic data-split-hover data-cursor="EMAIL" href="mailto:stlmvp@163.com" data-i18n="btnSendBrief">Open Pre-Filled Email</a>
+              <button id="copyEmailBtn" class="btn btn-secondary btn-sm magnetic" data-magnetic data-cursor="COPY" type="button" data-i18n="btnCopyEmail">Copy stlmvp@163.com</button>
             </div>
           </div>
         </div>
@@ -694,34 +707,37 @@
     </section>
 
     <!-- Background & Target Roles -->
-    <section id="profile" class="section section-alt" data-section-label="06 / RECORD">
+    <section id="profile" class="section section-alt" data-section-label="06 / RECORD" data-nav-theme="dark" data-divider-wipe data-dark-grid>
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="-180">UCL · LIVERPOOL · R&amp;D</span>
+      </div>
       <div class="container profile-grid">
         <div>
           <span class="section-kicker reveal-wipe" data-i18n="profKicker">ACADEMIC &amp; INDUSTRY TRACK RECORD</span>
-          <h2 data-i18n="profTitle">Education &amp; Cross-Disciplinary Background</h2>
-          <div class="timeline">
-            <div class="tl-item reveal-up">
+          <h2 data-i18n="profTitle" data-kinetic-text>Education &amp; Cross-Disciplinary Background</h2>
+          <div class="timeline" data-stagger data-timeline-rail>
+            <div class="tl-item reveal-up" data-hover-preview data-preview-code="2025–2026 // UCL" data-preview-metric="MSc ELECTROCHEMICAL PROPULSION" data-preview-tag="LONDON · UK">
               <div class="tl-date">2025.09 – 2026.12</div>
               <div class="tl-body">
                 <h4 data-i18n="ed1Title">University College London (UCL) · MSc Electrochemical Propulsion Systems</h4>
                 <p data-i18n="ed1Desc">Core training in electrochemical energy storage, thermal safety, electric motor design, power electronics, and multiphysics modeling. Thesis on pre-runaway voltage anomalies in cylindrical Li-ion cells.</p>
               </div>
             </div>
-            <div class="tl-item reveal-up">
+            <div class="tl-item reveal-up" data-hover-preview data-preview-code="2022–2025 // LIV" data-preview-metric="BEng CS &amp; ELECTRONIC ENG." data-preview-tag="LIVERPOOL · UK">
               <div class="tl-date">2022.09 – 2025.07</div>
               <div class="tl-body">
                 <h4 data-i18n="ed2Title">University of Liverpool · BEng Computer Science &amp; Electronic Engineering</h4>
                 <p data-i18n="ed2Desc">Combined CS + EE foundation spanning STM32, Buck/Boost converters, oscilloscopes, and B1500A semiconductor characterization; final-year project on space-grade quasi-vertical GaN SBDs.</p>
               </div>
             </div>
-            <div class="tl-item reveal-up">
+            <div class="tl-item reveal-up" data-hover-preview data-preview-code="2023 // BUY-SIDE" data-preview-metric="BATTERY · PV · NVIDIA 800V CHAIN" data-preview-tag="SHANGHAI">
               <div class="tl-date">2023.06 – 2023.09</div>
               <div class="tl-body">
                 <h4 data-i18n="ed3Title">Shanghai Ciyang Investment Management · Equity/Futures Research Intern</h4>
                 <p data-i18n="ed3Desc">Covered battery/ESS/PV/wind and NVIDIA AI compute supply chains (CATL, Sungrow, Tianqi Lithium); built revenue, margin, capex, and commodity sensitivity models.</p>
               </div>
             </div>
-            <div class="tl-item reveal-up">
+            <div class="tl-item reveal-up" data-hover-preview data-preview-code="2020–2022 // XJTLU" data-preview-metric="BSc COMPUTER SCIENCE &amp; TECH." data-preview-tag="SUZHOU">
               <div class="tl-date">2020.09 – 2022.07</div>
               <div class="tl-body">
                 <h4 data-i18n="ed4Title">Xi'an Jiaotong-Liverpool University (XJTLU) · BSc Computer Science &amp; Technology</h4>
@@ -733,18 +749,18 @@
 
         <div class="skills-col">
           <span class="section-kicker reveal-wipe" data-i18n="roleKicker">TARGET FULL-TIME ROLES &amp; CORE STACK</span>
-          <h2 data-i18n="roleTitle">Focus Tracks &amp; Technical Stack</h2>
+          <h2 data-i18n="roleTitle" data-kinetic-text>Focus Tracks &amp; Technical Stack</h2>
 
-          <div class="focus-cards">
-            <div class="focus-card chamfer-dark reveal-up">
+          <div class="focus-cards" data-stagger>
+            <div class="focus-card chamfer-dark reveal-up" data-tilt data-hover-preview data-preview-code="TRACK A // CELL" data-preview-metric="ARC / COMSOL / BMS DIAGNOSTICS" data-preview-tag="BATTERY SAFETY">
               <strong data-i18n="r1Title">Track A · Battery Safety / Thermal Modeling / BMS Diagnostics</strong>
               <p data-i18n="r1Desc">ARC/DSC/TGA/XRD failure characterization, COMSOL thermal-electrochemical modeling, Python/MATLAB multi-signal early warning.</p>
             </div>
-            <div class="focus-card chamfer-dark reveal-up">
+            <div class="focus-card chamfer-dark reveal-up" data-tilt data-hover-preview data-preview-code="TRACK B // WBG" data-preview-metric="GaN SBD · B1500A · POWER TEST" data-preview-tag="SEMICONDUCTOR">
               <strong data-i18n="r2Title">Track B · Power Devices (GaN) / Power Test &amp; Verification / FAE</strong>
               <p data-i18n="r2Desc">B1500A I–V/C–V extraction, Buck/Boost power circuits, wide-bandgap evaluation for AI power delivery &amp; high-reliability systems.</p>
             </div>
-            <div class="focus-card chamfer-dark reveal-up">
+            <div class="focus-card chamfer-dark reveal-up" data-tilt data-hover-preview data-preview-code="TRACK C // TECH" data-preview-metric="FIRST-PRINCIPLES + COST MODELS" data-preview-tag="STRATEGY / FAE">
               <strong data-i18n="r3Title">Track C · Hard-Tech Research / Corporate Strategy / Solutions Engineering</strong>
               <p data-i18n="r3Desc">First-principles technical evaluation across batteries, power semiconductors, and embodied actuators paired with financial modeling.</p>
             </div>
@@ -753,11 +769,11 @@
           <div class="stack-box reveal-up">
             <div class="stack-group">
               <small data-i18n="sk1">Simulation &amp; Code</small>
-              <div class="tag-row"><span>Python</span><span>MATLAB</span><span>COMSOL</span><span>FEMM</span><span>Origin</span><span>HTML/JS/Three.js</span></div>
+              <div class="tag-row" data-stagger><span>Python</span><span>MATLAB</span><span>COMSOL</span><span>FEMM</span><span>Origin</span><span>HTML/JS/Three.js</span></div>
             </div>
             <div class="stack-group">
               <small data-i18n="sk2">Lab &amp; Instrumentation</small>
-              <div class="tag-row"><span>HEL BTC130 ARC</span><span>X-ray CT</span><span>XRD</span><span>DSC / TGA</span><span>Keysight B1500A</span><span>STM32 / Oscilloscope</span></div>
+              <div class="tag-row" data-stagger><span>HEL BTC130 ARC</span><span>X-ray CT</span><span>XRD</span><span>DSC / TGA</span><span>Keysight B1500A</span><span>STM32 / Oscilloscope</span></div>
             </div>
           </div>
         </div>
@@ -765,7 +781,10 @@
     </section>
 
     <!-- Architectural Notched Dark Footer with Scroll-Drawn Signature & Terminal Typing -->
-    <footer id="contact" class="footer" data-section-label="07 / CONTACT">
+    <footer id="contact" class="footer" data-section-label="07 / CONTACT" data-nav-theme="dark">
+      <div class="km-watermark-layer" aria-hidden="true">
+        <span class="km-watermark-text" data-parallax-x="160">TIANLI SHI // 2026</span>
+      </div>
       <div class="footer-tab-notch" aria-hidden="true">
         <span>END OF TELEMETRY · TS // 2026</span>
       </div>
@@ -777,7 +796,7 @@
           </svg>
           <strong class="footer-name">Tianli Shi · 史天立</strong>
           <p class="footer-note">
-            <span id="typedFooterNote" data-i18n="footerNote">Open to full-time R&amp;D opportunities, lab automation commissions, and open-source collaborations.</span><span class="term-cursor" aria-hidden="true">▌</span>
+            <span id="typedFooterNote" data-i18n="footerNote" data-clip-reveal>Open to full-time R&amp;D opportunities, lab automation commissions, and open-source collaborations.</span><span class="term-cursor" aria-hidden="true">▌</span>
           </p>
         </div>
         <div class="footer-links">
@@ -788,9 +807,15 @@
         </div>
       </div>
     </footer>
+
+    <!-- Desktop Vertical Race-Lap Section Telemetry Rail (Populated by motion-pack.js >=1280px) -->
+    <aside id="kmLapRail" class="km-lap-rail" aria-hidden="true"></aside>
   </main>
 
+  <!-- Desktop Floating Hover Telemetry Preview Follower (Driven by motion-pack.js) -->
+  <div id="kmHoverPreview" class="km-hover-preview" aria-hidden="true"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="./app.js"></script>
+  <script src="./motion-pack.js" defer></script>
 </body>
 </html>
